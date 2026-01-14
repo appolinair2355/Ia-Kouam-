@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kousossou AI - Assistant Intelligent</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Kousossou AI</h1>
+                        <p>Intelligence Artificielle de Sossou Kouamé Appolinaire</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="settings-btn" id="settingsBtn" title="Paramètres">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <div class="chat-container">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h2>Bienvenue chez Kousossou AI</h2>
+                    <p>Je suis votre assistant intelligent, prêt à répondre à toutes vos questions.</p>
+                    <div class="capabilities">
+                        <div class="capability">
+                            <i class="fas fa-comments"></i>
+                            <span>Conversations intelligentes</span>
+                        </div>
+                        <div class="capability">
+                            <i class="fas fa-search"></i>
+                            <span>Recherche d'informations</span>
+                        </div>
+                        <div class="capability">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analyses et pronostics</span>
+                        </div>
+                        <div class="capability">
+                            <i class="fas fa-book"></i>
+                            <span>Connaissances variées</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be dynamically added here -->
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <footer class="input-area">
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Posez votre question ici..."
+                        rows="1"
+                        maxlength="500"
+                    ></textarea>
+                    <button id="sendBtn" class="send-btn" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-info">
+                    <span class="char-count" id="charCount">0/500</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal settings-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> Paramètres Administrateur</h3>
+                <button class="close-btn" id="closeSettings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Password Screen -->
+            <div class="password-screen" id="passwordScreen">
+                <div class="password-form">
+                    <i class="fas fa-lock password-icon"></i>
+                    <h4>Accès Restreint</h4>
+                    <p>Veuillez entrer le mot de passe administrateur</p>
+                    <div class="password-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="passwordInput" 
+                            placeholder="Mot de passe"
+                            maxlength="20"
+                        >
+                        <button id="togglePassword" class="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-actions">
+                        <button id="cancelPassword" class="btn-secondary">Annuler</button>
+                        <button id="validatePassword" class="btn-primary">Valider</button>
+                    </div>
+                    <div class="password-error" id="passwordError" style="display: none;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Mot de passe incorrect
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div class="admin-dashboard" id="adminDashboard" style="display: none;">
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="dictionary">
+                        <i class="fas fa-book"></i>
+                        Dictionnaire
+                    </button>
+                    <button class="tab-btn" data-tab="unanswered">
+                        <i class="fas fa-question-circle"></i>
+                        Questions sans réponse
+                    </button>
+                    <button class="tab-btn" data-tab="api-keys">
+                        <i class="fas fa-key"></i>
+                        Key API
+                    </button>
+                    <button class="tab-btn" data-tab="system">
+                        <i class="fas fa-server"></i>
+                        Système
+                    </button>
+                </div>
+
+                <!-- Dictionary Tab -->
+                <div class="tab-content active" id="dictionaryTab">
+                    <h4>Mise à jour du Dictionnaire</h4>
+                    <p>Ajoutez de nouvelles questions-réponses au format : <code>question=réponse</code></p>
+                    <div class="dictionary-input">
+                        <textarea 
+                            id="dictionaryInput" 
+                            placeholder="Salut=Bonjour ! Comment puis-je vous aider ?&#10;Qui es-tu ?=Je suis Kousossou AI, assistant intelligent de Sossou Kouamé Appolinaire."
+                            rows="8"
+                        ></textarea>
+                        <div class="dictionary-actions">
+                            <button id="updateDictionary" class="btn-primary">
+                                <i class="fas fa-save"></i>
+                                Mettre à jour
+                            </button>
+                            <button id="clearDictionaryInput" class="btn-secondary">
+                                <i class="fas fa-eraser"></i>
+                                Effacer
+                            </button>
+                        </div>
+                    </div>
+                    <div class="dictionary-stats">
+                        <div class="stat">
+                            <span class="stat-label">Questions ajoutées :</span>
+                            <span class="stat-value" id="addedCount">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Questions existantes :</span>
+                            <span class="stat-value" id="existingCount">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unanswered Questions Tab -->
+                <div class="tab-content" id="unansweredTab">
+                    <h4>Questions sans Réponse</h4>
+                    <p>Attribuez des réponses aux questions non résolues</p>
+                    <div class="unanswered-list" id="unansweredList">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- API Keys Tab -->
+                <div class="tab-content" id="apiKeysTab">
+                    <h4>Gestion des Clés API</h4>
+                    <p>Générez et gérez les clés pour les applications externes</p>
+                    <div class="api-actions">
+                        <button id="generateApiKey" class="btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Générer une clé
+                        </button>
+                        <button id="revokeAllKeys" class="btn-danger">
+                            <i class="fas fa-trash"></i>
+                            Révoquer toutes les clés
+                        </button>
+                    </div>
+                    <div class="api-keys-list" id="apiKeysList">
+                        <!-- API keys will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- System Tab -->
+                <div class="tab-content" id="systemTab">
+                    <h4>Informations Système</h4>
+                    <div class="system-info">
+                        <div class="info-group">
+                            <h5>Statistiques</h5>
+                            <div class="info-item">
+                                <span class="info-label">Questions posées :</span>
+                                <span class="info-value" id="totalQuestions">0</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Réponses trouvées :</span>
+                                <span class="info-value" id="totalAnswers">0</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Taux de succès :</span>
+                                <span class="info-value" id="successRate">0%</span>
+                            </div>
+                        </div>
+                        <div class="info-group">
+                            <h5>Configuration</h5>
+                            <div class="info-item">
+                                <span class="info-label">Version :</span>
+                                <span class="info-value">1.0.0</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Mode :</span>
+                                <span class="info-value">Local</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Développeur :</span>
+                                <span class="info-value">Sossou Kouamé Appolinaire</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer">
+        <!-- Toasts will be dynamically added here -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+</body>
+</html>

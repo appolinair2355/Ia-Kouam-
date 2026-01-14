@@ -1,0 +1,69 @@
+# ========================================
+# KOUSSOSSOU AI - DÉPENDANCES
+# ========================================
+# Liste des dépendances Node.js pour le projet Kousossou AI
+# Pour installer: npm install
+
+# Serveur web
+express
+
+# Analyse du langage naturel
+natural
+
+# Détection de similarité de chaînes
+string-similarity
+
+# Analyse grammaticale et compréhension
+compromise
+
+# Calculs mathématiques et statistiques
+mathjs
+
+# Recherche Internet (google-it)
+google-it
+
+# Compréhension temporelle
+chrono-node
+
+# Manipulation et organisation des données
+lodash
+
+# Sécurité et middlewares
+helmet
+express-rate-limit
+cors
+
+# Gestion des variables d'environnement
+dotenv
+
+# ========================================
+# DÉPENDANCES DE DÉVELOPPEMENT
+# ========================================
+# Ces dépendances ne sont nécessaires que pour le développement
+
+# Redémarrage automatique du serveur
+nodemon
+
+# Tests unitaires
+jest
+
+# Tests d'intégration HTTP
+supertest
+
+# Linter de code
+eslint
+
+# ========================================
+# NOTES
+# ========================================
+# Ce fichier liste toutes les dépendances nécessaires au fonctionnement
+# de Kousossou AI. Les versions spécifiques sont définies dans package.json
+# pour garantir la compatibilité.
+
+# Installation rapide:
+# npm install
+
+# Pour le développement:
+# npm install --include=dev
+
+# Le projet utilise Node.js 16+ et npm 8+

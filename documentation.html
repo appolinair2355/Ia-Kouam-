@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Kousossou AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="documentation-page">
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Kousossou AI</h1>
+                        <p>Documentation Technique</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="index.html" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Retour
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Documentation Content -->
+        <main class="doc-content">
+            <div class="doc-sidebar">
+                <nav class="doc-nav">
+                    <ul>
+                        <li><a href="#overview" class="nav-link active"><i class="fas fa-eye"></i> Vue d'ensemble</a></li>
+                        <li><a href="#architecture" class="nav-link"><i class="fas fa-sitemap"></i> Architecture</a></li>
+                        <li><a href="#features" class="nav-link"><i class="fas fa-star"></i> Fonctionnalités</a></li>
+                        <li><a href="#api" class="nav-link"><i class="fas fa-code"></i> API Reference</a></li>
+                        <li><a href="#installation" class="nav-link"><i class="fas fa-download"></i> Installation</a></li>
+                        <li><a href="#configuration" class="nav-link"><i class="fas fa-cog"></i> Configuration</a></li>
+                        <li><a href="#usage" class="nav-link"><i class="fas fa-play"></i> Utilisation</a></li>
+                        <li><a href="#security" class="nav-link"><i class="fas fa-shield-alt"></i> Sécurité</a></li>
+                        <li><a href="#dependencies" class="nav-link"><i class="fas fa-cubes"></i> Dépendances</a></li>
+                        <li><a href="#examples" class="nav-link"><i class="fas fa-lightbulb"></i> Exemples</a></li>
+                        <li><a href="#faq" class="nav-link"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="doc-main">
+                <!-- Overview Section -->
+                <section id="overview" class="doc-section">
+                    <h2><i class="fas fa-eye"></i> Vue d'ensemble</h2>
+                    <div class="section-content">
+                        <p class="lead">Kousossou AI est une intelligence artificielle conversationnelle locale, conçue pour fournir des réponses intelligentes et précises aux questions des utilisateurs.</p>
+                        
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h3>Intelligence Locale</h3>
+                                <p>Fonctionne entièrement hors ligne avec une base de connaissances locale extensible.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <h3>Recherche Web</h3>
+                                <p>Recherche sur Internet en secours quand la réponse n'est pas disponible localement.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                                <h3>API Access</h3>
+                                <p>Permet l'accès au moteur via des clés API pour les applications externes.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3>Sécurisé</h3>
+                                <p>Contrôle total de l'administrateur sans dépendance aux services externes.</p>
+                            </div>
+                        </div>
+
+                        <h3>Objectifs du projet</h3>
+                        <ul>
+                            <li>Répondre aux questions de manière intelligente et précise</li>
+                            <li>Effectuer des analyses et des pronostics</li>
+                            <li>Fonctionner hors ligne via une base locale</li>
+                            <li>Se mettre à jour facilement via interface admin</li>
+                            <li>Permettre l'accès au moteur pour d'autres applications</li>
+                            <li>Fournir des réponses fiables et crédibles</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Architecture Section -->
+                <section id="architecture" class="doc-section">
+                    <h2><i class="fas fa-sitemap"></i> Architecture</h2>
+                    <div class="section-content">
+                        <h3>Structure des fichiers</h3>
+                        <div class="file-structure">
+                            <div class="file-item">
+                                <i class="fas fa-file-code"></i>
+                                <span class="file-name">index.html</span>
+                                <span class="file-desc">Interface utilisateur principale</span>
+                            </div>
+                            <div class="file-item">
+                                <i class="fas fa-file-code"></i>
+                                <span class="file-name">style.css</span>
+                                <span class="file-desc">Design et animations</span>
+                            </div>
+                            <div class="file-item">
+                                <i class="fas fa-file-code"></i>
+                                <span class="file-name">main.js</span>
+                                <span class="file-desc">Logique client et interactions</span>
+                            </div>
+                            <div class="file-item">
+                                <i class="fas fa-server"></i>
+                                <span class="file-name">server.js</span>
+                                <span class="file-desc">Serveur et moteur de réponses</span>
+                            </div>
+                            <div class="file-item">
+                                <i class="fas fa-file-alt"></i>
+                                <span class="file-name">*.json</span>
+                                <span class="file-desc">Dictionnaires et données</span>
+                            </div>
+                            <div class="file-item">
+                                <i class="fas fa-cog"></i>
+                                <span class="file-name">render.yaml</span>
+                                <span class="file-desc">Configuration de déploiement</span>
+                            </div>
+                            <div class="file-item">
+                                <i class="fas fa-cube"></i>
+                                <span class="file-name">requirements.txt</span>
+                                <span class="file-desc">Dépendances du projet</span>
+                            </div>
+                        </div>
+
+                        <h3>Flux de traitement</h3>
+                        <div class="flow-diagram">
+                            <div class="flow-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Réception</h4>
+                                    <p>L'utilisateur envoie une question via l'interface</p>
+                                </div>
+                            </div>
+                            <div class="flow-arrow">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="flow-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Normalisation</h4>
+                                    <p>Conversion en forme standard (minuscules, ponctuation)</p>
+                                </div>
+                            </div>
+                            <div class="flow-arrow">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="flow-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Recherche locale</h4>
+                                    <p>Recherche exacte ou par similarité dans le dictionnaire</p>
+                                </div>
+                            </div>
+                            <div class="flow-arrow">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="flow-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Analyse/Recherche</h4>
+                                    <p>Calculs, statistiques ou recherche web si nécessaire</p>
+                                </div>
+                            </div>
+                            <div class="flow-arrow">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="flow-step">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <h4>Réponse</h4>
+                                    <p>Réponse structurée renvoyée à l'utilisateur</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Features Section -->
+                <section id="features" class="doc-section">
+                    <h2><i class="fas fa-star"></i> Fonctionnalités</h2>
+                    <div class="section-content">
+                        <h3>Interface utilisateur</h3>
+                        <ul>
+                            <li><strong>Zone de conversation</strong> : Interface moderne avec bulles de discussion</li>
+                            <li><strong>Saisie intelligente</strong> : Textarea extensible avec compteur de caractères</li>
+                            <li><strong>Animations</strong> : Transitions fluides et indicateurs de frappe</li>
+                            <li><strong>Design responsive</strong> : Adaptation mobile et desktop</li>
+                        </ul>
+
+                        <h3>Moteur de réponses</h3>
+                        <ul>
+                            <li><strong>Recherche exacte</strong> : Correspondance directe dans le dictionnaire</li>
+                            <li><strong>Recherche par similarité</strong> : Algorithme de similarité de chaînes</li>
+                            <li><strong>Analyse sémantique</strong> : Compréhension du langage naturel</li>
+                            <li><strong>Calculs mathématiques</strong> : Pronostics et analyses statistiques</li>
+                            <li><strong>Recherche web</strong> : Google-it pour les informations publiques</li>
+                        </ul>
+
+                        <h3>Administration</h3>
+                        <ul>
+                            <li><strong>Mot de passe protégé</strong> : Accès sécurisé aux paramètres</li>
+                            <li><strong>Gestion du dictionnaire</strong> : Ajout et modification de questions-réponses</li>
+                            <li><strong>Questions sans réponse</strong> : Traitement des questions non résolues</li>
+                            <li><strong>Gestion des clés API</strong> : Génération et révocation de clés</li>
+                            <li><strong>Statistiques système</strong> : Monitoring des performances</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- API Section -->
+                <section id="api" class="doc-section">
+                    <h2><i class="fas fa-code"></i> API Reference</h2>
+                    <div class="section-content">
+                        <h3>Endpoint principal</h3>
+                        <div class="code-block">
+                            <code>POST /api/ask</code>
+                        </div>
+
+                        <h3>Requête</h3>
+                        <div class="code-block">
+                            <pre>{
+  "question": "Votre question ici",
+  "apiKey": "votre-clé-api",
+  "context": {} // Optionnel
+}</pre>
+                        </div>
+
+                        <h3>Réponse</h3>
+                        <div class="code-block">
+                            <pre>{
+  "success": true,
+  "answer": "Réponse de Kousossou AI",
+  "confidence": 0.95,
+  "source": "local|web|calculation",
+  "timestamp": "2026-01-14T10:30:00Z"
+}</pre>
+                        </div>
+
+                        <h3>Codes d'erreur</h3>
+                        <table class="error-table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>400</td>
+                                    <td>Requête invalide - Paramètres manquants</td>
+                                </tr>
+                                <tr>
+                                    <td>401</td>
+                                    <td>Non autorisé - Clé API invalide</td>
+                                </tr>
+                                <tr>
+                                    <td>429</td>
+                                    <td>Trop de requêtes - Limite dépassée</td>
+                                </tr>
+                                <tr>
+                                    <td>500</td>
+                                    <td>Erreur serveur interne</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Installation Section -->
+                <section id="installation" class="doc-section">
+                    <h2><i class="fas fa-download"></i> Installation</h2>
+                    <div class="section-content">
+                        <h3>Prérequis</h3>
+                        <ul>
+                            <li>Node.js 16+</li>
+                            <li>npm ou yarn</li>
+                            <li>Git (optionnel)</li>
+                        </ul>
+
+                        <h3>Installation locale</h3>
+                        <div class="code-block">
+                            <pre># Cloner le dépôt
+git clone https://github.com/votre-repo/kousossou-ai.git
+cd kousossou-ai
+
+# Installer les dépendances
+npm install
+
+# Lancer le serveur
+npm start</pre>
+                        </div>
+
+                        <h3>Déploiement Render</h3>
+                        <ol>
+                            <li>Connectez-vous à Render.com</li>
+                            <li>Créez un nouveau service Web</li>
+                            <li>Sélectionnez votre dépôt Git</li>
+                            <li>Configurez le port 10000</li>
+                            <li>Déployez automatiquement</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- Configuration Section -->
+                <section id="configuration" class="doc-section">
+                    <h2><i class="fas fa-cog"></i> Configuration</h2>
+                    <div class="section-content">
+                        <h3>Variables d'environnement</h3>
+                        <table class="config-table">
+                            <thead>
+                                <tr>
+                                    <th>Variable</th>
+                                    <th>Description</th>
+                                    <th>Par défaut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PORT</td>
+                                    <td>Port du serveur</td>
+                                    <td>10000</td>
+                                </tr>
+                                <tr>
+                                    <td>ADMIN_PASSWORD</td>
+                                    <td>Mot de passe administrateur</td>
+                                    <td>kouame</td>
+                                </tr>
+                                <tr>
+                                    <td>MAX_QUESTIONS</td>
+                                    <td>Limite de questions par minute</td>
+                                    <td>60</td>
+                                </tr>
+                                <tr>
+                                    <td>ENABLE_WEB_SEARCH</td>
+                                    <td>Activer la recherche web</td>
+                                    <td>true</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3>Fichiers de configuration</h3>
+                        <p>Le fichier <code>render.yaml</code> contient la configuration de déploiement :</p>
+                        <div class="code-block">
+                            <pre>services:
+  - type: web
+    name: kousossou-ai
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 10000</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Usage Section -->
+                <section id="usage" class="doc-section">
+                    <h2><i class="fas fa-play"></i> Utilisation</h2>
+                    <div class="section-content">
+                        <h3>Interface web</h3>
+                        <p>L'interface principale permet aux utilisateurs de poser des questions et recevoir des réponses en temps réel.</p>
+
+                        <h3>Administration</h3>
+                        <ol>
+                            <li>Cliquez sur l'icône ⚙️ en haut à droite</li>
+                            <li>Entrez le mot de passe administrateur</li>
+                            <li>Accédez aux différentes sections :</li>
+                        </ol>
+                        <ul>
+                            <li><strong>Dictionnaire</strong> : Ajoutez de nouvelles questions-réponses</li>
+                            <li><strong>Questions sans réponse</strong> : Traitez les questions non résolues</li>
+                            <li><strong>Key API</strong> : Gérez les clés d'accès externe</li>
+                            <li><strong>Système</strong> : Consultez les statistiques</li>
+                        </ul>
+
+                        <h3>Format du dictionnaire</h3>
+                        <div class="code-block">
+                            <pre>question=réponse
+qui es-tu ?=Je suis Kousossou AI
+salut=Bonjour ! Comment puis-je vous aider ?
+pronostic football=Je peux analyser les statistiques...</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Security Section -->
+                <section id="security" class="doc-section">
+                    <h2><i class="fas fa-shield-alt"></i> Sécurité</h2>
+                    <div class="section-content">
+                        <h3>Mesures de sécurité</h3>
+                        <ul>
+                            <li><strong>Authentification admin</strong> : Mot de passe pour l'accès aux paramètres</li>
+                            <li><strong>Clés API</strong> : Système de clés pour les applications externes</li>
+                            <li><strong>Validation des entrées</strong> : Nettoyage et validation des données</li>
+                            <li><strong>Pas de données externes</strong> : Aucune dépendance aux services tiers</li>
+                            <li><strong>Contrôle total</strong> : L'administrateur garde le contrôle complet</li>
+                        </ul>
+
+                        <h3>Protection des données</h3>
+                        <ul>
+                            <li>Toutes les données restent locales</li>
+                            <li>Pas de transmission vers des services externes</li>
+                            <li>Stockage sécurisé des questions sans réponse</li>
+                            <li>Historique chronologique des interactions</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Dependencies Section -->
+                <section id="dependencies" class="doc-section">
+                    <h2><i class="fas fa-cubes"></i> Dépendances</h2>
+                    <div class="section-content">
+                        <h3>Paquets Node.js</h3>
+                        <table class="deps-table">
+                            <thead>
+                                <tr>
+                                    <th>Paquet</th>
+                                    <th>Version</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>express</td>
+                                    <td>^4.18.0</td>
+                                    <td>Serveur web</td>
+                                </tr>
+                                <tr>
+                                    <td>natural</td>
+                                    <td>^6.5.0</td>
+                                    <td>Analyse du langage naturel</td>
+                                </tr>
+                                <tr>
+                                    <td>string-similarity</td>
+                                    <td>^4.0.4</td>
+                                    <td>Détection de similarité</td>
+                                </tr>
+                                <tr>
+                                    <td>compromise</td>
+                                    <td>^14.4.0</td>
+                                    <td>Analyse grammaticale</td>
+                                </tr>
+                                <tr>
+                                    <td>mathjs</td>
+                                    <td>^11.11.0</td>
+                                    <td>Calculs et statistiques</td>
+                                </tr>
+                                <tr>
+                                    <td>google-it</td>
+                                    <td>^1.2.0</td>
+                                    <td>Recherche web</td>
+                                </tr>
+                                <tr>
+                                    <td>chrono-node</td>
+                                    <td>^2.7.0</td>
+                                    <td>Compréhension temporelle</td>
+                                </tr>
+                                <tr>
+                                    <td>lodash</td>
+                                    <td>^4.17.21</td>
+                                    <td>Manipulation de données</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Examples Section -->
+                <section id="examples" class="doc-section">
+                    <h2><i class="fas fa-lightbulb"></i> Exemples</h2>
+                    <div class="section-content">
+                        <h3>Questions simples</h3>
+                        <div class="example-block">
+                            <div class="example-question">
+                                <strong>Q:</strong> Qui es-tu ?
+                            </div>
+                            <div class="example-answer">
+                                <strong>R:</strong> Je suis Kousossou AI, assistant intelligent de Sossou Kouamé Appolinaire, développeur web né en 1991 à Divo, résidant à Parakou (Bénin).
+                            </div>
+                        </div>
+
+                        <div class="example-block">
+                            <div class="example-question">
+                                <strong>Q:</strong> Qu'est-ce que la physique ?
+                            </div>
+                            <div class="example-answer">
+                                <strong>R:</strong> La physique est la science qui étudie les phénomènes naturels, la matière, l'énergie et leurs interactions. Elle comprend la mécanique, l'électromagnétisme, la thermodynamique et bien plus.
+                            </div>
+                        </div>
+
+                        <h3>Analyses et pronostics</h3>
+                        <div class="example-block">
+                            <div class="example-question">
+                                <strong>Q:</strong> Pronostic pour le match Barcelone vs Real Madrid ?
+                            </div>
+                            <div class="example-answer">
+                                <strong>R:</strong> En analysant les statistiques récentes, les performances à domicile/extérieur et les compositions probables, je prévois une rencontre serrée. Barcelone a l'avantage du terrain mais Real Madrid montre une forme actuelle supérieure.
+                            </div>
+                        </div>
+
+                        <h3>Questions religieuses</h3>
+                        <div class="example-block">
+                            <div class="example-question">
+                                <strong>Q:</strong> Que dit la Bible sur l'amour ?
+                            </div>
+                            <div class="example-answer">
+                                <strong>R:</strong> La Bible enseigne que l'amour est patient, il est plein de bonté; l'amour n'est pas envieux; l'amour ne se vante pas, il ne s'enfle pas d'orgueil. (1 Corinthiens 13:4)
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section id="faq" class="doc-section">
+                    <h2><i class="fas fa-question-circle"></i> FAQ</h2>
+                    <div class="section-content">
+                        <div class="faq-item">
+                            <h3>Comment ajouter de nouvelles questions-réponses ?</h3>
+                            <p>Accédez aux paramètres administrateur, section "Dictionnaire", et ajoutez vos questions-réponses au format <code>question=réponse</code>.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>Le mot de passe administrateur par défaut ?</h3>
+                            <p>Le mot de passe par défaut est <code>kouame</code>. Il est recommandé de le modifier après l'installation.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>Comment générer une clé API ?</h3>
+                            <p>Dans les paramètres administrateur, section "Key API", cliquez sur "Générer une clé" pour créer une nouvelle clé d'accès.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>Kousossou AI fonctionne-t-il hors ligne ?</h3>
+                            <p>Oui, entièrement. Seule la fonction de recherche web nécessite une connexion Internet.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>Comment déployer sur Render ?</h3>
+                            <p>Utilisez le fichier <code>render.yaml</code> fourni. Render détectera automatiquement la configuration et déploiera l'application sur le port 10000.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>Puis-je intégrer Kousossou AI dans mon application ?</h3>
+                            <p>Oui, via l'API REST. Générez une clé API et envoyez vos requêtes à l'endpoint <code>/api/ask</code>.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.doc-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+# ========================================
+# KOUSSOSSOU AI - RENDER CONFIGURATION
+# ========================================
+# Configuration pour le déploiement sur Render.com
+
+services:
+  # Service Web Principal
+  - type: web
+    name: kousossou-ai
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_PASSWORD
+        value: kouame
+      - key: ENABLE_WEB_SEARCH
+        value: true
+      - key: MAX_REQUESTS_PER_MINUTE
+        value: 60
+    
+    # Plan de build
+    buildFilter:
+      paths:
+        - package.json
+        - package-lock.json
+        - server.js
+        - public/**
+        - data/**
+      ignoredPaths:
+        - logs/**
+        - node_modules/**
+        - .git/**
+        - README.md
+        - .env*
+
+    # Monitoring
+    disk:
+      name: kousossou-ai-disk
+      mountPath: /opt/render/project/data
+      sizeGB: 1
+
+# ========================================
+# INFORMATIONS DE DÉPLOIEMENT
+# ========================================
+# Pour déployer sur Render :
+# 1. Connectez votre dépôt Git à Render
+# 2. Render détectera automatiquement ce fichier
+# 3. Le service sera configuré avec les paramètres ci-dessus
+# 4. Le déploiement sera automatique à chaque push
+
+# Variables d'environnement importantes :
+# - ADMIN_PASSWORD: Mot de passe pour l'accès admin (changer en production)
+# - ENABLE_WEB_SEARCH: Active/désactive la recherche web
+# - MAX_REQUESTS_PER_MINUTE: Limite de requêtes par minute par IP
+
+# Le serveur démarre sur le port 10000 comme spécifié dans le projet
